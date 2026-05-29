@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traumatologi - Web Edukasi Ortopedi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{font-family:'Inter',sans-serif}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    .animate-fadeInUp{animation:fadeInUp .6s ease-out forwards}
+    .delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
+    .hero-gradient{background:linear-gradient(135deg,#082F49 0%,#0C4A6E 40%,#0369A1 100%)}
+    .text-gradient{background:linear-gradient(135deg,#F97316,#FB923C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .sidebar{background:#082F49}.sidebar-link{transition:all .2s}.sidebar-link:hover,.sidebar-link.active{background:rgba(255,255,255,.1);color:#fff}.sidebar-link.active{border-right:3px solid #F97316}
+    .content-card{transition:all .3s}.content-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -12px rgba(0,0,0,.1)}
+    .btn-primary{background:linear-gradient(135deg,#F97316,#EA580C);transition:all .3s}.btn-primary:hover{background:linear-gradient(135deg,#FB923C,#F97316);transform:translateY(-1px);box-shadow:0 8px 20px -4px rgba(249,115,22,.4)}
+    .sidebar-overlay{opacity:0;pointer-events:none;transition:opacity .3s}.sidebar-overlay.active{opacity:1;pointer-events:all}
+    @media(max-width:1023px){.sidebar-wrapper{transform:translateX(-100%);transition:transform .3s}.sidebar-wrapper.active{transform:translateX(0)}}
+    ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#F1F5F9}::-webkit-scrollbar-thumb{background:#94A3B8;border-radius:3px}
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+  <!-- SIDEBAR OVERLAY -->
+  <div id="sidebarOverlay" class="sidebar-overlay fixed inset-0 z-30 bg-black/50 lg:hidden" onclick="closeSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebarWrapper" class="sidebar-wrapper fixed top-0 left-0 bottom-0 z-40 w-72 sidebar flex flex-col lg:translate-x-0">
+    <div class="p-6 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center shadow-lg"><i data-lucide="bone" class="w-5 h-5 text-white"></i></div>
+        <div><span class="text-white font-semibold text-lg">OrtoEdu</span><span class="block text-sky-300/60 text-xs">Edukasi Medis</span></div>
+      </div>
+    </div>
+    <nav class="flex-1 py-4 overflow-y-auto">
+      <div class="px-4 mb-2"><span class="text-sky-300/40 text-[10px] font-semibold uppercase tracking-widest">Menu Utama</span></div>
+      <a href="dashboard.php" class="sidebar-link flex items-center gap-3 px-6 py-3 text-sky-200/70 text-sm"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Dashboard Utama</a>
+      <a href="traumatologi.php" class="sidebar-link active flex items-center gap-3 px-6 py-3 text-sky-200/70 text-sm"><i data-lucide="activity" class="w-5 h-5"></i>Traumatologi</a>
+      <a href="tim.php" class="sidebar-link flex items-center gap-3 px-6 py-3 text-sky-200/70 text-sm"><i data-lucide="users" class="w-5 h-5"></i>Tim Pengembang</a>
+      <div class="px-4 mt-6 mb-2"><span class="text-sky-300/40 text-[10px] font-semibold uppercase tracking-widest">Akun</span></div>
+      <a href="logout.php" class="sidebar-link flex items-center gap-3 px-6 py-3 text-sky-200/70 text-sm"><i data-lucide="log-out" class="w-5 h-5"></i>Keluar</a>
+    </nav>
+    <div class="p-4 border-t border-white/10">
+      <div class="flex items-center gap-3 px-2 mb-3">
+        <div class="w-9 h-9 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 font-bold text-sm"><?php echo strtoupper(substr($userName,0,1)); ?></div>
+        <div class="flex-1 min-w-0"><div class="text-white text-sm font-medium truncate"><?php echo $userName; ?></div><div class="text-sky-300/50 text-xs truncate"><?php echo $userEmail; ?></div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="lg:ml-72 min-h-screen">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 bg-white/80 backdrop-blur-lg border-b border-slate-200/60">
+      <div class="flex items-center justify-between px-6 py-4">
+        <div class="flex items-center gap-4">
+          <button onclick="openSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100"><i data-lucide="menu" class="w-5 h-5 text-slate-600"></i></button>
+          <div><h1 class="text-lg font-semibold text-sky-950">Materi Traumatologi</h1><p class="text-slate-400 text-xs">Studi Ilmiah Cedera & Fraktur</p></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 bg-rose-50 px-4 py-2 rounded-full"><i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i><span class="text-rose-700 text-sm font-medium">Emergency Mode</span></div>
+          <a href="dashboard.php" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition-all">Kembali</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="px-6 py-8 max-w-5xl">
+
+      <!-- Hero Trauma -->
+      <div class="hero-gradient rounded-2xl p-8 mb-8 relative overflow-hidden animate-fadeInUp">
+        <div class="absolute inset-0" style="background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px"></div>
+        <div class="absolute top-0 right-0 w-64 h-64 bg-rose-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">Ilmu <span class="text-gradient">Traumatologi</span> 🚑</h2>
+            <p class="text-sky-200/80 text-base max-w-xl">Traumatologi adalah cabang ortopedi yang fokus menangani cedera muskuloskeletal akut akibat trauma. Pelajari jenis fraktur, mekanisme cedera, dan penatalaksanaan awal.</p>
+          </div>
+          <div class="flex-shrink-0"><div class="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center"><i data-lucide="activity" class="w-10 h-10 text-rose-400"></i></div></div>
+        </div>
+      </div>
+
+      <!-- Pengertian Umum -->
+      <section class="mb-12 animate-fadeInUp">
+        <div class="bg-white rounded-2xl border border-slate-100 p-8">
+          <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center"><i data-lucide="info" class="w-5 h-5 text-rose-500"></i></div><div><h2 class="text-xl font-bold text-sky-950">Apa itu Trauma Muskuloskeletal?</h2></div></div>
+          <div class="text-slate-600 leading-relaxed space-y-4">
+            <div class="flex flex-col md:flex-row gap-6">
+                <div class="flex-1">
+                    <p class="text-lg mb-4"><strong class="text-sky-950">Trauma</strong> adalah kerusakan pada tubuh yang disebabkan oleh gaya fisik eksternal, yang bisa berupa benturan, jatuh, atau kecelakaan. Dalam konteks ortopedi, trauma sering kali melibatkan:</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-0.5"></i><div><strong class="text-sky-900">Fraktur:</strong> Patah tulang (terputusnya kontinuitas tulang).</div></li>
+                        <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-0.5"></i><div><strong class="text-sky-900">Dislokasi:</strong> Ujung tulang terlepas dari sendi (misal: bahu terlepas).</div></li>
+                        <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-0.5"></i><div><strong class="text-sky-900">Cedera Jaringan Lunak:</strong> Robekan ligamen (sprain), otot (strain), dan tendon.</div></li>
+                    </ul>
+                </div>
+                <div class="w-full md:w-1/3">
+                    <img src="https://placehold.co/400x400/f1f5f9/334155?text=Ilustrasi+Cedera+Kecelakaan" alt="Trauma" class="rounded-xl w-full object-cover shadow-sm border border-slate-200">
+                </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KLASIFIKASI FRAKTUR (GRID GAMBAR) -->
+      <section class="mb-12 animate-fadeInUp delay-1">
+        <div class="bg-white rounded-2xl border border-slate-100 p-8">
+          <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-xl bg-sky-100 flex items-center justify-center"><i data-lucide="scan-line" class="w-5 h-5 text-sky-600"></i></div><div><h2 class="text-xl font-bold text-sky-950">Klasifikasi Jenis Fraktur</h2><p class="text-slate-400 text-xs">Berdasarkan garis patah pada X-Ray</p></div></div>
+          
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Fraktur Transversal -->
+            <div class="content-card bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-sky-200">
+                <div class="h-40 bg-slate-100 relative">
+                    <!-- Simulasi X-Ray -->
+                    <div class="absolute inset-0 bg-black flex items-center justify-center">
+                        <div class="w-32 h-4 bg-white rotate-0 shadow-[0_0_10px_white]"></div> 
+                    </div>
+                    <span class="absolute top-2 right-2 bg-white/90 px-2 py-1 text-[10px] font-bold rounded text-sky-700">Transversal</span>
+                </div>
+                <div class="p-5">
+                    <h4 class="font-semibold text-sky-950 text-sm mb-2">Fraktur Transversal</h4>
+                    <p class="text-slate-500 text-xs">Garis patah tegak lurus terhadap sumbu panjang tulang. Sering terjadi akibat trauma langsung.</p>
+                </div>
+            </div>
+
+            <!-- Fraktur Oblik -->
+            <div class="content-card bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-sky-200">
+                <div class="h-40 bg-slate-100 relative">
+                    <div class="absolute inset-0 bg-black flex items-center justify-center">
+                        <div class="w-32 h-4 bg-white rotate-45 shadow-[0_0_10px_white]"></div> 
+                    </div>
+                    <span class="absolute top-2 right-2 bg-white/90 px-2 py-1 text-[10px] font-bold rounded text-sky-700">Oblik</span>
+                </div>
+                <div class="p-5">
+                    <h4 class="font-semibold text-sky-950 text-sm mb-2">Fraktur Oblik</h4>
+                    <p class="text-slate-500 text-xs">Garis patah miring membentuk sudut terhadap sumbu tulang. Berisiko geser (displacement).</p>
+                </div>
+            </div>
+
+            <!-- Fraktur Spiral -->
+            <div class="content-card bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-sky-200">
+                <div class="h-40 bg-slate-100 relative">
+                    <div class="absolute inset-0 bg-black flex items-center justify-center">
+                         <!-- Spiral effect CSS trick -->
+                         <div class="w-32 h-32 border-4 border-white rounded-full opacity-80"></div>
+                    </div>
+                    <span class="absolute top-2 right-2 bg-white/90 px-2 py-1 text-[10px] font-bold rounded text-sky-700">Spiral</span>
+                </div>
+                <div class="p-5">
+                    <h4 class="font-semibold text-sky-950 text-sm mb-2">Fraktur Spiral</h4>
+                    <p class="text-slate-500 text-xs">Garis patah melingkar mengelilingi tulang. Disebabkan oleh torsi atau puntiran (twisting injury).</p>
+                </div>
+            </div>
+
+            <!-- Fraktur Komunitif -->
+            <div class="content-card bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-rose-200">
+                <div class="h-40 bg-slate-100 relative">
+                    <div class="absolute inset-0 bg-black flex items-center justify-center overflow-hidden">
+                        <div class="w-2 h-2 bg-white rounded-full absolute top-1/2 left-4 shadow-[0_0_5px_white]"></div>
+                        <div class="w-2 h-2 bg-white rounded-full absolute top-1/3 left-10 shadow-[0_0_5px_white]"></div>
+                        <div class="w-2 h-2 bg-white rounded-full absolute top-2/3 left-12 shadow-[0_0_5px_white]"></div>
+                        <div class="w-2 h-2 bg-white rounded-full absolute top-1/2 left-20 shadow-[0_0_5px_white]"></div>
+                    </div>
+                    <span class="absolute top-2 right-2 bg-white/90 px-2 py-1 text-[10px] font-bold rounded text-rose-700">Komunitif</span>
+                </div>
+                <div class="p-5">
+                    <h4 class="font-semibold text-sky-950 text-sm mb-2">Fraktur Komunitif</h4>
+                    <p class="text-slate-500 text-xs">Tulang patah menjadi lebih dari dua fragmen (remuk). Biasanya akibat trauma energi tinggi.</p>
+                </div>
+            </div>
+
+            <!-- Fraktur Avulsi -->
+            <div class="content-card bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-amber-200">
+                <div class="h-40 bg-slate-100 relative">
+                    <div class="absolute inset-0 bg-black flex items-center justify-center">
+                        <div class="w-32 h-4 bg-white"></div>
+                        <div class="w-8 h-8 bg-white rounded-full absolute -mt-4 ml-12 shadow-[0_0_10px_white]"></div>
+                    </div>
+                    <span class="absolute top-2 right-2 bg-white/90 px-2 py-1 text-[10px] font-bold rounded text-amber-700">Avulsi</span>
+                </div>
+                <div class="p-5">
+                    <h4 class="font-semibold text-sky-950 text-sm mb-2">Fraktur Avulsi</h4>
+                    <p class="text-slate-500 text-xs">Potongan tulang terlepas ditarik oleh tendon atau ligamen yang kuat saat kontraksi otot.</p>
+                </div>
+            </div>
+
+            <!-- Greenstick -->
+            <div class="content-card bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-emerald-200">
+                <div class="h-40 bg-slate-100 relative">
+                    <div class="absolute inset-0 bg-black flex items-center justify-center">
+                        <div class="w-32 h-4 bg-white border-r-4 border-white transform -skew-x-12"></div>
+                    </div>
+                    <span class="absolute top-2 right-2 bg-white/90 px-2 py-1 text-[10px] font-bold rounded text-emerald-700">Greenstick</span>
+                </div>
+                <div class="p-5">
+                    <h4 class="font-semibold text-sky-950 text-sm mb-2">Fraktur Greenstick</h4>
+                    <p class="text-slate-500 text-xs">Patah sebagian (seperti ranting pohon hijau yang ditekuk). Umum pada anak-anak.</p>
+                </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TANDA DAN GEJALA -->
+      <section class="mb-12 animate-fadeInUp delay-2">
+        <div class="bg-white rounded-2xl border border-slate-100 p-8">
+            <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center"><i data-lucide="alert-circle" class="w-5 h-5 text-orange-500"></i></div><div><h2 class="text-xl font-bold text-sky-950">Tanda & Gejala Fraktur</h2></div></div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 text-rose-600"><i data-lucide="heart-pulse" class="w-6 h-6"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sky-900 text-sm">Nyeri (Pain)</h4>
+                        <p class="text-slate-500 text-xs mt-1">Nyeri hebat pada lokasi cedera yang bertambah saat gerakan atau tekanan.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-full bg-sky-100 flex items-center justify-center flex-shrink-0 text-sky-600"><i data-lucide="move-3d" class="w-6 h-6"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sky-900 text-sm">Deformitas</h4>
+                        <p class="text-slate-500 text-xs mt-1">Bentuk anggota tubuh terlihat abnormal (bengkok, pendek, atau memutar) dibanding normal.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 text-amber-600"><i data-lucide="thermometer" class="w-6 h-6"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sky-900 text-sm">Pembengkakan & Hematoma</h4>
+                        <p class="text-slate-500 text-xs mt-1">Pembengkakan cepat (edema) dan memar (ekimosis) akibat perdarahan internal jaringan.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 text-purple-600"><i data-lucide="hand" class="w-6 h-6"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sky-900 text-sm">Krepitasi</h4>
+                        <p class="text-slate-500 text-xs mt-1">Sensasi atau bunyi "bergesekan" (seperti kertas diremas) saat ujung tulang patah bergesekan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      <!-- PENATALAKSANAAN AWAL (RICE) -->
+      <section class="mb-12 animate-fadeInUp delay-3">
+        <div class="bg-white rounded-2xl border border-slate-100 p-8">
+            <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center"><i data-lucide="first-aid" class="w-5 h-5 text-emerald-600"></i></div><div><h2 class="text-xl font-bold text-sky-950">Penatalaksanaan Awal: R.I.C.E</h2></div></div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 mx-auto bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-xl mb-2">R</div>
+                    <h4 class="font-bold text-sky-900 text-sm">Rest</h4>
+                    <p class="text-slate-500 text-xs mt-2">Istirahat. Hentikan aktivitas segera untuk mencegah kerusakan lebih lanjut.</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 mx-auto bg-cyan-100 rounded-full flex items-center justify-center text-cyan-600 font-bold text-xl mb-2">I</div>
+                    <h4 class="font-bold text-sky-900 text-sm">Ice</h4>
+                    <p class="text-slate-500 text-xs mt-2">Kompres Es. Selama 15-20 menit untuk mengurangi nyeri dan bengkak.</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 mx-auto bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold text-xl mb-2">C</div>
+                    <h4 class="font-bold text-sky-900 text-sm">Compression</h4>
+                    <p class="text-slate-500 text-xs mt-2">Kompresi. Balut dengan elastis (tidak terlalu ketat) untuk membatasi pembengkakan.</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 mx-auto bg-teal-100 rounded-full flex items-center justify-center text-teal-600 font-bold text-xl mb-2">E</div>
+                    <h4 class="font-bold text-sky-900 text-sm">Elevation</h4>
+                    <p class="text-slate-500 text-xs mt-2">Elevasi. Angkat bagian cedera lebih tinggi dari jantung untuk mengurangi edema.</p>
+                </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-red-50 border border-red-100 rounded-xl flex items-start gap-3">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                <p class="text-red-800 text-xs"><strong>Peringatan:</strong> Jangan mencoba meluruskan tulang yang patah atau menggeser fragmen jika ada kemungkinan cedera pembuluh darah atau saraf. Segera bawa ke IGD terdekat.</p>
+            </div>
+        </div>
+      </section>
+
+      <!-- QUIZ TRAUMA -->
+      <section id="quiz" class="mb-12 animate-fadeInUp delay-4">
+        <div class="bg-white rounded-2xl border border-slate-100 p-8">
+          <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center"><i data-lucide="clipboard-check" class="w-5 h-5 text-amber-600"></i></div><div><h2 class="text-xl font-bold text-sky-950">Quiz Traumatologi</h2><p class="text-slate-400 text-xs">Seberapa jauh pemahamanmu tentang cedera?</p></div></div>
+          <div id="quizContainer" class="space-y-6"></div>
+          <div id="quizResult" class="hidden mt-6 p-6 rounded-xl text-center"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="bg-sky-950 py-8 px-6 text-center">
+      <div class="flex items-center justify-center gap-3 mb-3"><div class="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center"><i data-lucide="activity" class="w-4 h-4 text-white"></i></div><span class="text-white font-semibold">OrtoEdu Trauma</span></div>
+      <p class="text-slate-400 text-sm">&copy; 2025 OrtoEdu. Edukasi Traumatologi.</p>
+    </footer>
+  </main>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[200] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-sky-950 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+      <div id="toastIcon" class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0"></div>
+      <div><div id="toastTitle" class="font-semibold text-sm">Berhasil!</div><div id="toastMsg" class="text-sky-200 text-xs mt-0.5">Pesan.</div></div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    function openSidebar(){document.getElementById('sidebarWrapper').classList.add('active');document.getElementById('sidebarOverlay').classList.add('active')}
+    function closeSidebar(){document.getElementById('sidebarWrapper').classList.remove('active');document.getElementById('sidebarOverlay').classList.remove('active')}
+
+    function showToast(t,m,type='success'){
+      const toast=document.getElementById('toast');
+      document.getElementById('toastTitle').textContent=t;
+      document.getElementById('toastMsg').textContent=m;
+      const i=document.getElementById('toastIcon');
+      i.className='w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 '+(type==='success'?'bg-green-500/20':'bg-orange-500/20');
+      i.innerHTML=type==='success'?'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>':'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+      toast.classList.remove('translate-y-20','opacity-0','pointer-events-none');
+      toast.classList.add('translate-y-0','opacity-100');
+      setTimeout(()=>{toast.classList.add('translate-y-20','opacity-0','pointer-events-none');toast.classList.remove('translate-y-0','opacity-100')},4000)
+    }
+
+    // QUIZ KHUSUS TRAUMA
+    const quizData=[
+      {q:"Apa arti dari 'C' dalam metode pertolongan pertama R.I.C.E?",options:["Cold", "Compression", "Check", "Cure"],answer:1},
+      {q:"Fraktur yang tulangnya patah menjadi banyak fragmen disebut?",options:["Transversal", "Spiral", "Komunitif", "Greenstick"],answer:2},
+      {q:"Tanda berupa bunyi gesekan antar ujung tulang patah disebut?",options:["Krepitasi", "Deformitas", "Edema", "Paralisis"],answer:0},
+      {q:"Fraktur Greenstick paling sering terjadi pada siapa?",options:["Lansia", "Atlet Profesional", "Anak-anak", "Pekerja berat"],answer:2},
+      {q:"Penyebab fraktur Avulsi biasanya adalah?",options:["Trauma benturan langsung", "Tarikan otot yang kuat", "Osteoporosis parah", "Vitamin K kurang"],answer:1}
+    ];
+    let userAnswers={};
+
+    function renderQuiz(){
+      const c=document.getElementById('quizContainer');
+      c.innerHTML=quizData.map((item,i)=>`
+        <div class="p-5 bg-slate-50 rounded-xl border border-slate-100">
+          <p class="font-semibold text-sky-950 text-sm mb-4"><span class="text-orange-500">${i+1}.</span> ${item.q}</p>
+          <div class="space-y-2">${item.options.map((opt,j)=>`
+            <label class="flex items-center gap-3 p-3 rounded-lg bg-white border border-slate-200 cursor-pointer hover:border-orange-300 transition-colors quiz-option" data-q="${i}" data-a="${j}">
+              <input type="radio" name="q${i}" value="${j}" onchange="selectAnswer(${i},${j})" class="w-4 h-4 text-orange-500 border-slate-300 focus:ring-orange-400">
+              <span class="text-sm text-slate-600">${opt}</span>
+            </label>`).join('')}</div>
+        </div>`).join('');
+      c.innerHTML+=`<div class="text-center"><button onclick="submitQuiz()" class="btn-primary px-8 py-3 rounded-xl text-white font-semibold text-sm shadow-lg inline-flex items-center gap-2">Periksa Jawaban <i data-lucide="check" class="w-4 h-4"></i></button></div>`;
+      lucide.createIcons();
+    }
+
+    function selectAnswer(q,a){userAnswers[q]=a;document.querySelectorAll(`.quiz-option[data-q="${q}"]`).forEach(o=>{o.classList.remove('border-orange-400','bg-orange-50');o.classList.add('border-slate-200')});const s=document.querySelector(`.quiz-option[data-q="${q}"][data-a="${a}"]`);s.classList.add('border-orange-400','bg-orange-50');s.classList.remove('border-slate-200')}
+
+    function submitQuiz(){
+      const total=quizData.length;let correct=0;
+      quizData.forEach((item,i)=>{const opts=document.querySelectorAll(`.quiz-option[data-q="${i}"]`);opts.forEach(opt=>{const a=parseInt(opt.dataset.a);opt.classList.remove('border-green-400','bg-green-50','border-red-400','bg-red-50');if(a===item.answer)opt.classList.add('border-green-400','bg-green-50');else if(userAnswers[i]===a&&a!==item.answer)opt.classList.add('border-red-400','bg-red-50')});if(userAnswers[i]===item.answer)correct++});
+      const r=document.getElementById('quizResult');r.classList.remove('hidden');const p=Math.round((correct/total)*100),c=p>=80?'emerald':p>=60?'amber':'red';
+      r.className=`mt-6 p-6 rounded-xl text-center bg-${c}-50 border border-${c}-200`;
+      r.innerHTML=`<div class="w-16 h-16 rounded-full bg-${c}-100 flex items-center justify-center mx-auto mb-3"><span class="text-${c}-600 font-bold text-xl">${correct}/${total}</span></div><h3 class="font-bold text-${c}-700 text-lg">${p>=80?'Ahli Trauma! 🚑':p>=60?'Bagus! 👍':'Belajar Lagi! 🩺'}</h3><p class="text-${c}-600 text-sm mt-1">Skor kamu: ${p}%</p>`;
+      document.querySelectorAll('.quiz-option input').forEach(i=>i.disabled=true);
+      showToast('Quiz Selesai!',`Skor: ${correct}/${total} (${p}%)`,p>=60?'success':'error');
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
+```
